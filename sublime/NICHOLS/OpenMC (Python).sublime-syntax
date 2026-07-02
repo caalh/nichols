@@ -1,0 +1,36 @@
+%YAML 1.2
+---
+# NICHOLS — Python with OpenMC API highlighting.
+#
+# Sublime Text has no TextMate-style injection grammars, so this syntax
+# *extends* the built-in Python syntax and prepends OpenMC-specific rules.
+# It is opt-in: open an OpenMC script, then
+#   View > Syntax > Open all with current extension as... > Python (OpenMC)
+# or pick "Python (OpenMC)" from the syntax menu for a single file.
+#
+# Scope names mirror OWEN's openmc injection grammar so NICHOLS color
+# schemes style both editors identically.
+name: Python (OpenMC)
+scope: source.python
+version: 2
+extends: Packages/Python/Python.sublime-syntax
+
+contexts:
+  expressions-common:
+    - meta_prepend: true
+    - match: '\b(openmc)\.(?:(model|stats|deplete|data|lib|mgxs)\.)?([A-Z]\w*)\b'
+      captures:
+        1: variable.language.openmc
+        2: support.type.openmc
+        3: support.class.openmc
+    - match: '\b(openmc)\.(?:(model|stats|deplete|data|lib|mgxs)\.)?([a-z]\w*)(?=\s*\()'
+      captures:
+        1: variable.language.openmc
+        2: support.type.openmc
+        3: support.function.openmc
+    - match: '\b(openmc)\.(model|stats|deplete|data|lib|mgxs)\b'
+      captures:
+        1: variable.language.openmc
+        2: support.type.openmc
+    - match: '\bopenmc\b'
+      scope: variable.language.openmc

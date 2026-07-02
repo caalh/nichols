@@ -1,0 +1,90 @@
+{
+    "scope": "source.python",
+    "completions": [
+        {
+            "trigger": "omc_material",
+            "contents": "${1:mat} = openmc.Material(name=\"${2:Material}\")\n${1:mat}.add_element(\"${3:U}\", ${4:1.0}, enrichment=${5:4.5})\n${1:mat}.set_density(\"g/cm3\", ${6:10.5})",
+            "annotation": "OpenMC material",
+            "kind": "snippet",
+            "details": "OpenMC material definition"
+        },
+        {
+            "trigger": "omc_pin",
+            "contents": "# --- ${1:Fuel Pin} Universe ---\n${2:fuel_cyl} = openmc.ZCylinder(r=${3:0.41})\n${4:clad_cyl} = openmc.ZCylinder(r=${5:0.47})\n\nfuel_cell = openmc.Cell(fill=${6:fuel}, region=-${2:fuel_cyl})\nclad_cell = openmc.Cell(fill=${7:clad}, region=+${2:fuel_cyl} & -${4:clad_cyl})\nmod_cell  = openmc.Cell(fill=${8:water}, region=+${4:clad_cyl})\n\n${9:pin} = openmc.Universe(cells=[fuel_cell, clad_cell, mod_cell])",
+            "annotation": "OpenMC pin universe",
+            "kind": "snippet",
+            "details": "OpenMC pin cell universe"
+        },
+        {
+            "trigger": "omc_lattice",
+            "contents": "lattice = openmc.RectLattice(name=\"${1:assembly}\")\nlattice.pitch = (${2:1.26}, ${2:1.26})\nlattice.lower_left = (${3:-10.71}, ${3:-10.71})\nlattice.universes = ${4:universes}",
+            "annotation": "OpenMC lattice",
+            "kind": "snippet",
+            "details": "OpenMC rectangular lattice"
+        },
+        {
+            "trigger": "omc_settings",
+            "contents": "settings = openmc.Settings()\nsettings.batches = ${1:200}\nsettings.inactive = ${2:50}\nsettings.particles = ${3:10000}\nsettings.source = openmc.IndependentSource(\n    space=openmc.stats.Box(${4:lower}, ${5:upper}),\n    constraints={\"fissionable\": True},\n)",
+            "annotation": "OpenMC settings",
+            "kind": "snippet",
+            "details": "OpenMC eigenvalue settings"
+        },
+        {
+            "trigger": "omc_model",
+            "contents": "model = openmc.model.Model(geometry, materials, settings, tallies)\n# model.export_to_model_xml()",
+            "annotation": "OpenMC model",
+            "kind": "snippet",
+            "details": "OpenMC model export"
+        },
+        {
+            "trigger": "omc_pin_script",
+            "contents": "import openmc\n\n# --- Materials ---\nuo2 = openmc.Material(name='UO2')\nuo2.set_density('g/cm3', 10.97)\nuo2.add_nuclide('U235', 0.040, percent_type='ao')\nuo2.add_nuclide('U238', 0.960, percent_type='ao')\nuo2.add_nuclide('O16', 2.000, percent_type='ao')\n\nhelium = openmc.Material(name='Helium')\nhelium.set_density('g/cm3', 0.0001785)\nhelium.add_element('He', 1.0)\n\nzircaloy = openmc.Material(name='Zircaloy-4')\nzircaloy.set_density('g/cm3', 6.56)\nzircaloy.add_element('Zr', 0.9824)\nzircaloy.add_element('Sn', 0.0145)\nzircaloy.add_element('Fe', 0.0021)\nzircaloy.add_element('Cr', 0.0010)\n\nwater = openmc.Material(name='Water')\nwater.set_density('g/cm3', 0.998)\nwater.add_nuclide('H1', 2.0)\nwater.add_nuclide('O16', 1.0)\nwater.add_s_alpha_beta('c_H_in_H2O')\n\nmaterials = openmc.Materials([uo2, helium, zircaloy, water])\n\n# --- Geometry ---\nfuel_or = openmc.ZCylinder(r=0.4095)\ngap_or  = openmc.ZCylinder(r=0.4178)\nclad_or = openmc.ZCylinder(r=0.4750)\nbox = openmc.model.RectangularPrism(width=1.26, height=1.26, boundary_type='reflective')\n\nfuel_cell = openmc.Cell(fill=uo2,      region=-fuel_or, name='fuel')\ngap_cell  = openmc.Cell(fill=helium,   region=+fuel_or & -gap_or, name='gap')\nclad_cell = openmc.Cell(fill=zircaloy, region=+gap_or  & -clad_or, name='clad')\nmod_cell  = openmc.Cell(fill=water,    region=+clad_or & -box, name='mod')\nfuel_cell.temperature = 900\nmod_cell.temperature  = 600\n\ngeometry = openmc.Geometry([fuel_cell, gap_cell, clad_cell, mod_cell])\n\n# --- Settings ---\nsettings = openmc.Settings()\nsettings.run_mode = 'eigenvalue'\nsettings.batches = ${1:100}\nsettings.inactive = ${2:20}\nsettings.particles = ${3:5000}\nsettings.source = openmc.IndependentSource(\n    space=openmc.stats.Box((-0.63, -0.63, -1.0), (0.63, 0.63, 1.0)),\n    constraints={'fissionable': True},\n)\n\nmodel = openmc.model.Model(geometry, materials, settings)\nsp_path = model.run(threads=${4:4})\nwith openmc.StatePoint(sp_path) as sp:\n    print('k-eff =', sp.keff)",
+            "annotation": "full pin-cell script",
+            "kind": "snippet",
+            "details": "Complete OpenMC pin-cell eigenvalue script"
+        },
+        {
+            "trigger": "omc_assembly_script",
+            "contents": "import openmc\nimport numpy as np\n\n# --- Materials (shared) ---\nuo2 = openmc.Material(name='UO2')\nuo2.set_density('g/cm3', 10.97)\nuo2.add_nuclide('U235', 0.040)\nuo2.add_nuclide('U238', 0.960)\nuo2.add_nuclide('O16', 2.000)\n\nwater = openmc.Material(name='Water')\nwater.set_density('g/cm3', 0.998)\nwater.add_nuclide('H1', 2.0)\nwater.add_nuclide('O16', 1.0)\nwater.add_s_alpha_beta('c_H_in_H2O')\n\nzr = openmc.Material(name='Zircaloy')\nzr.set_density('g/cm3', 6.56)\nzr.add_element('Zr', 1.0)\n\nmaterials = openmc.Materials([uo2, water, zr])\n\n# --- Pin universes ---\ndef fuel_pin():\n    fuel = openmc.ZCylinder(r=0.4095)\n    clad = openmc.ZCylinder(r=0.4750)\n    c1 = openmc.Cell(fill=uo2,   region=-fuel)\n    c2 = openmc.Cell(fill=zr,    region=+fuel & -clad)\n    c3 = openmc.Cell(fill=water, region=+clad)\n    return openmc.Universe(cells=[c1, c2, c3])\n\ndef guide_tube():\n    g = openmc.ZCylinder(r=0.6020)\n    c1 = openmc.Cell(fill=water, region=-g)\n    c2 = openmc.Cell(fill=water, region=+g)\n    return openmc.Universe(cells=[c1, c2])\n\nF = fuel_pin()\nG = guide_tube()\n\n# --- 17x17 lattice ---\nlat = openmc.RectLattice(name='PWR-17x17')\nlat.pitch = (1.26, 1.26)\nlat.lower_left = (-10.71, -10.71)\nuniv_map = np.full((17, 17), F, dtype=object)\nfor (i, j) in [(2,5),(2,8),(2,11), (5,2),(5,5),(5,8),(5,11),(5,14),\n               (8,2),(8,5),(8,8),(8,11),(8,14),\n               (11,2),(11,5),(11,8),(11,11),(11,14),\n               (14,5),(14,8),(14,11)]:\n    univ_map[i, j] = G\nlat.universes = univ_map.tolist()\n\nbox = openmc.model.RectangularPrism(width=17*1.26, height=17*1.26,\n                                    boundary_type='reflective')\nroot = openmc.Cell(fill=lat, region=-box)\ngeometry = openmc.Geometry([root])\n\nsettings = openmc.Settings()\nsettings.batches = ${1:150}\nsettings.inactive = ${2:50}\nsettings.particles = ${3:10000}\nsettings.source = openmc.IndependentSource(\n    space=openmc.stats.Box((-10.0, -10.0, -1.0), (10.0, 10.0, 1.0)),\n    constraints={'fissionable': True},\n)\n\nmodel = openmc.model.Model(geometry, materials, settings)\nsp_path = model.run(threads=${4:4})\nwith openmc.StatePoint(sp_path) as sp:\n    print('k-eff =', sp.keff)",
+            "annotation": "full assembly script",
+            "kind": "snippet",
+            "details": "Complete OpenMC 17x17 fuel assembly eigenvalue script"
+        },
+        { "trigger": "openmc.Material", "contents": "openmc.Material(name=\"${1:name}\")", "kind": "function" },
+        { "trigger": "openmc.Materials", "contents": "openmc.Materials([${1:materials}])", "kind": "function" },
+        { "trigger": "openmc.Cell", "contents": "openmc.Cell(fill=${1:material}, region=${2:region})", "kind": "function" },
+        { "trigger": "openmc.Universe", "contents": "openmc.Universe(cells=[${1:cells}])", "kind": "function" },
+        { "trigger": "openmc.Geometry", "contents": "openmc.Geometry([${1:cells}])", "kind": "function" },
+        { "trigger": "openmc.Settings", "contents": "openmc.Settings()", "kind": "function" },
+        { "trigger": "openmc.Tally", "contents": "openmc.Tally(name=\"${1:name}\")", "kind": "function" },
+        { "trigger": "openmc.Tallies", "contents": "openmc.Tallies([${1:tallies}])", "kind": "function" },
+        { "trigger": "openmc.ZCylinder", "contents": "openmc.ZCylinder(r=${1:0.41})", "kind": "function" },
+        { "trigger": "openmc.XCylinder", "contents": "openmc.XCylinder(r=${1:0.41})", "kind": "function" },
+        { "trigger": "openmc.YCylinder", "contents": "openmc.YCylinder(r=${1:0.41})", "kind": "function" },
+        { "trigger": "openmc.Sphere", "contents": "openmc.Sphere(r=${1:10.0}, boundary_type=\"${2:vacuum}\")", "kind": "function" },
+        { "trigger": "openmc.XPlane", "contents": "openmc.XPlane(x0=${1:0.0})", "kind": "function" },
+        { "trigger": "openmc.YPlane", "contents": "openmc.YPlane(y0=${1:0.0})", "kind": "function" },
+        { "trigger": "openmc.ZPlane", "contents": "openmc.ZPlane(z0=${1:0.0})", "kind": "function" },
+        { "trigger": "openmc.RectLattice", "contents": "openmc.RectLattice(name=\"${1:lattice}\")", "kind": "function" },
+        { "trigger": "openmc.HexLattice", "contents": "openmc.HexLattice(name=\"${1:lattice}\")", "kind": "function" },
+        { "trigger": "openmc.IndependentSource", "contents": "openmc.IndependentSource(space=${1:space})", "kind": "function" },
+        { "trigger": "openmc.StatePoint", "contents": "openmc.StatePoint(${1:path})", "kind": "function" },
+        { "trigger": "openmc.EnergyFilter", "contents": "openmc.EnergyFilter(${1:bins})", "kind": "function" },
+        { "trigger": "openmc.CellFilter", "contents": "openmc.CellFilter(${1:cells})", "kind": "function" },
+        { "trigger": "openmc.MaterialFilter", "contents": "openmc.MaterialFilter(${1:materials})", "kind": "function" },
+        { "trigger": "openmc.MeshFilter", "contents": "openmc.MeshFilter(${1:mesh})", "kind": "function" },
+        { "trigger": "openmc.RegularMesh", "contents": "openmc.RegularMesh()", "kind": "function" },
+        { "trigger": "openmc.model.Model", "contents": "openmc.model.Model(${1:geometry}, ${2:materials}, ${3:settings})", "kind": "function" },
+        { "trigger": "openmc.model.RectangularPrism", "contents": "openmc.model.RectangularPrism(width=${1:1.26}, height=${2:1.26}, boundary_type=\"${3:reflective}\")", "kind": "function" },
+        { "trigger": "openmc.model.HexagonalPrism", "contents": "openmc.model.HexagonalPrism(edge_length=${1:1.0})", "kind": "function" },
+        { "trigger": "openmc.stats.Box", "contents": "openmc.stats.Box(${1:lower_left}, ${2:upper_right})", "kind": "function" },
+        { "trigger": "openmc.stats.Point", "contents": "openmc.stats.Point((${1:0.0}, ${2:0.0}, ${3:0.0}))", "kind": "function" },
+        { "trigger": "openmc.stats.Discrete", "contents": "openmc.stats.Discrete([${1:energies}], [${2:probabilities}])", "kind": "function" },
+        { "trigger": "openmc.stats.Watt", "contents": "openmc.stats.Watt()", "kind": "function" },
+        { "trigger": "openmc.deplete.Operator", "contents": "openmc.deplete.CoupledOperator(${1:model}, chain_file=${2:chain})", "kind": "function" },
+        { "trigger": "add_nuclide", "contents": "add_nuclide('${1:U235}', ${2:1.0}, percent_type='${3:ao}')", "kind": "function" },
+        { "trigger": "add_element", "contents": "add_element('${1:U}', ${2:1.0}, enrichment=${3:4.5})", "kind": "function" },
+        { "trigger": "add_s_alpha_beta", "contents": "add_s_alpha_beta('${1:c_H_in_H2O}')", "kind": "function" },
+        { "trigger": "set_density", "contents": "set_density('${1:g/cm3}', ${2:10.5})", "kind": "function" }
+    ]
+}

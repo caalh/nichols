@@ -1,0 +1,6 @@
+{
+    // SCONE dictionaries are ASCII with UNIX newlines.
+    "default_line_ending": "unix",
+    "translate_tabs_to_spaces": true,
+    "tab_size": 2
+}

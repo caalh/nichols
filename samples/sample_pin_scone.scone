@@ -1,0 +1,62 @@
+// NICHOLS sample deck — SCONE PWR fuel-pin eigenvalue problem (testLib ACE).
+// Mirrors OWEN's "scone-tutorial-fuel-pin" snippet.
+type eigenPhysicsPackage;
+
+pop      20000;
+active   100;
+inactive 50;
+XSdata   ce;
+dataType ce;
+
+collisionOperator { neutronCE { type neutronCEstd; } }
+
+transportOperator { type transportOperatorST; }
+
+inactiveTally {}
+activeTally {
+  flux { type collisionClerk;
+         response (flux);
+         flux { type fluxResponse; } }
+}
+
+geometry {
+  type geometryStd;
+  boundary (1 1 1 1 1 1);
+  graph {type shrunk;}
+
+  surfaces {
+    bound { id 1; type zSquareCylinder;
+            origin (0.0 0.0 0.0); halfwidth (0.63 0.63 0.0); }
+  }
+  cells {
+    inner { id 1; surfaces (-1); filltype uni; universe 100; }
+    outer { id 2; surfaces ( 1); filltype outside; }
+  }
+  universes {
+    root { id 1; type rootUniverse; border 1; fill u<100>; }
+    pin  { id 100; type pinUniverse;
+           radii (0.392 0.400 0.457 0.0);
+           fills (UO2 Helium Zircaloy Water); }
+  }
+}
+
+nuclearData {
+  handles { ce { type aceNeutronDatabase; ures 0; aceLibrary testLib; } }
+  materials {
+    UO2 { temp 600; composition {
+      92235.06  7.2175E-04;
+      92238.06  2.2253E-02;
+       8016.06  4.5853E-02; } }
+    Helium { temp 600; composition { 2004.06 2.6E-04; } }
+    Zircaloy { temp 600; composition {
+      40090.06  2.18E-02;
+      40091.06  4.76E-03;
+      40092.06  7.28E-03;
+      40094.06  7.38E-03;
+      40096.06  1.19E-03; } }
+    Water { temp 600; moder { 1001.06 h-h2o.42t; }
+             composition {
+               1001.06 6.7E-02;
+               8016.06 3.35E-02; } }
+  }
+}

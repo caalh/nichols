@@ -1,0 +1,62 @@
+%YAML 1.2
+---
+# NICHOLS — SCONE syntax for Sublime Text (ported from OWEN's TextMate grammar).
+name: SCONE
+scope: source.scone
+version: 2
+file_extensions:
+  - scone
+
+contexts:
+  main:
+    - include: comments
+    - include: keywords
+    - include: types
+    - include: blocks
+    - include: strings
+    - include: numbers
+    - include: braces
+
+  comments:
+    - match: '//.*$'
+      scope: comment.line.scone
+    - match: '!.*$'
+      scope: comment.line.scone
+
+  keywords:
+    - match: '\b(type|id|origin|halfwidth|boundary|radii|fills|filltype|surfaces|cells|universes|geometry|nuclearData|materials|composition|temp|pop|active|inactive|XSdata|dataType|aceNeutronDatabase|collisionOperator|transportOperator|source|tally|map|response|handles|graph|border|fill|universe|material|moder|shape|pitch|padMat|ures|aceLibrary|particle|energy|E|r|dir)\b'
+      scope: keyword.control.scone
+
+  types:
+    # Well-known SCONE dictionary 'type' values
+    - match: '\b(eigenPhysicsPackage|fixedSourcePhysicsPackage|geometryStd|rootUniverse|pinUniverse|latUniverse|cellUniverse|zSquareCylinder|xSquareCylinder|ySquareCylinder|zCylinder|xCylinder|yCylinder|xPlane|yPlane|zPlane|plane|box|sphere|zTruncCylinder|neutronCEstd|neutronMGstd|transportOperatorST|transportOperatorDT|transportOperatorHT|pointSource|fissionSource|collisionClerk|trackClerk|keffAnalogClerk|keffImplicitClerk|fluxResponse|macroResponse|energyMap|spaceMap|multiMap|shrunk|extended)\b'
+      scope: support.type.scone
+
+  blocks:
+    # Any word directly before '{' names a dictionary block
+    - match: '\b(\w+)\s*(?=\{)'
+      captures:
+        1: entity.name.section.scone
+
+  strings:
+    - match: '"'
+      scope: punctuation.definition.string.begin.scone
+      push:
+        - meta_scope: string.quoted.scone
+        - match: '"'
+          scope: punctuation.definition.string.end.scone
+          pop: true
+
+  numbers:
+    # ZAID with temperature suffix, e.g. 92235.06
+    - match: '\b\d{4,6}\.\d{2}\b'
+      scope: constant.other.zaid.scone
+    # Thermal scattering, e.g. h-h2o.42t
+    - match: '\b[a-z][\w-]*\.\d{2}t\b'
+      scope: constant.other.zaid.scone
+    - match: '(?<![\w.])-?\d+\.?\d*([eE][+-]?\d+)?\b'
+      scope: constant.numeric.scone
+
+  braces:
+    - match: '[{}()]'
+      scope: punctuation.section.block.scone

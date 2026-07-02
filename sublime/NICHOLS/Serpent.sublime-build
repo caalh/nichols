@@ -1,0 +1,14 @@
+{
+    // Runs the active deck with Serpent 2. Edit "sss2" if your binary differs.
+    // Threading goes on the command line (-omp N), not in the deck.
+    "selector": "source.serpent",
+    "working_dir": "$file_path",
+    "shell_cmd": "sss2 \"$file_name\"",
+    "variants":
+    [
+        {
+            "name": "Serpent (-omp 4)",
+            "shell_cmd": "sss2 -omp 4 \"$file_name\""
+        }
+    ]
+}

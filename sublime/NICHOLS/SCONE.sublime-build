@@ -1,0 +1,13 @@
+{
+    // Runs the active deck with SCONE. Edit "scone.out" to your built binary path.
+    "selector": "source.scone",
+    "working_dir": "$file_path",
+    "shell_cmd": "scone.out \"$file_name\"",
+    "variants":
+    [
+        {
+            "name": "SCONE (--omp 4)",
+            "shell_cmd": "scone.out --omp 4 \"$file_name\""
+        }
+    ]
+}

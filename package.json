@@ -1,0 +1,14 @@
+{
+  "name": "nichols",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NICHOLS — nuclear Monte Carlo input-deck support (MCNP, OpenMC, Serpent, SCONE) for Sublime Text and Notepad++. A BelvoirDynamics product.",
+  "scripts": {
+    "generate": "node scripts/generate-color-schemes.js && node scripts/generate-npp-autocompletion.js",
+    "validate": "node scripts/validate.js",
+    "package": "node scripts/package-zips.js"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

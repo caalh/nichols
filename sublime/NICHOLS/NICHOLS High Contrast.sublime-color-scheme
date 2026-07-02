@@ -1,0 +1,57 @@
+{
+  "name": "NICHOLS High Contrast",
+  "author": "BelvoirDynamics",
+  "globals": {
+    "background": "#0D0D0D",
+    "foreground": "#FFFFFF",
+    "caret": "#00B0FF",
+    "line_highlight": "#FFFFFF10",
+    "selection": "#00B0FF40",
+    "selection_border": "#00B0FF",
+    "misspelling": "#FF5555",
+    "gutter_foreground": "#FFFFFF60"
+  },
+  "rules": [
+    {
+      "name": "NICHOLS comment",
+      "scope": "comment, punctuation.definition.comment",
+      "foreground": "#7CA668",
+      "font_style": "italic"
+    },
+    {
+      "name": "NICHOLS keyword",
+      "scope": "keyword, keyword.control, variable.language.openmc, storage.modifier, keyword.operator.logical.python",
+      "foreground": "#00B0FF"
+    },
+    {
+      "name": "NICHOLS type",
+      "scope": "storage.type, storage.type.surface.mcnp, entity.name.type.serpent, entity.name.section.scone, support.class.openmc, support.type.scone, entity.name.class, entity.name.type",
+      "foreground": "#00E5C0"
+    },
+    {
+      "name": "NICHOLS entity",
+      "scope": "entity.name.material.mcnp, entity.name.material.serpent, support.type.openmc, entity.name.function, entity.name.section",
+      "foreground": "#FFD700"
+    },
+    {
+      "name": "NICHOLS func",
+      "scope": "support.function.tally.mcnp, support.function.openmc, support.function, variable.function",
+      "foreground": "#FF6EC7"
+    },
+    {
+      "name": "NICHOLS number",
+      "scope": "constant.numeric",
+      "foreground": "#B5FF6B"
+    },
+    {
+      "name": "NICHOLS string",
+      "scope": "string, string.quoted",
+      "foreground": "#FF9E64"
+    },
+    {
+      "name": "NICHOLS special",
+      "scope": "constant.other.zaid.mcnp, constant.other.zaid.serpent, constant.other.zaid.scone, constant.language, constant.other",
+      "foreground": "#FFE65C"
+    }
+  ]
+}

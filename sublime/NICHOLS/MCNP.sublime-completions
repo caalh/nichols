@@ -1,0 +1,96 @@
+{
+    "scope": "source.mcnp",
+    "completions": [
+        {
+            "trigger": "cell",
+            "contents": "${1:id}  ${2:mat}  ${3:-density}  ${4:surfaces}  imp:n=1  \\$ ${5:description}",
+            "annotation": "cell card",
+            "kind": "snippet",
+            "details": "MCNP cell card"
+        },
+        {
+            "trigger": "cz",
+            "contents": "${1:id}  cz  ${2:radius}  \\$ ${3:description}",
+            "annotation": "z-axis cylinder",
+            "kind": "snippet",
+            "details": "Z-axis cylinder surface"
+        },
+        {
+            "trigger": "mat",
+            "contents": "c  m${1:id}: ${2:Material Name}\nm${1:id}  ${3:zaid}  ${4:fraction}\n     ${5:zaid2}  ${6:fraction2}",
+            "annotation": "material",
+            "kind": "snippet",
+            "details": "Material definition"
+        },
+        {
+            "trigger": "kcode",
+            "contents": "kcode  ${1:10000} ${2:1.0} ${3:25} ${4:200}\nksrc   ${5:0 0 0}",
+            "annotation": "criticality source",
+            "kind": "snippet",
+            "details": "Criticality source card"
+        },
+        {
+            "trigger": "f4",
+            "contents": "f${1:4}:n  ${2:cells}\nfm${1:4}   (1 ${3:mat} -6)\nfc${1:4}   ${4:Tally description}",
+            "annotation": "cell flux tally",
+            "kind": "snippet",
+            "details": "Cell flux tally with fission rate"
+        },
+        {
+            "trigger": "lattice",
+            "contents": "c --- ${1:N}x${1:N} Lattice (u=${2:10}) ---\n${3:100} 0  -10 11 -12 13  lat=1 u=${2:10} imp:n=1 fill=-${4:8}:${4:8} -${4:8}:${4:8} 0:0\n    ${5:fill map rows}",
+            "annotation": "lattice fill",
+            "kind": "snippet",
+            "details": "Rectangular lattice fill"
+        },
+        {
+            "trigger": "uo2",
+            "contents": "c  m${1:1}: UO2 fuel, ${2:4.5}% enriched\nm${1:1}  92235.80c  ${3:9.993e-04}\n     92238.80c  ${4:2.128e-02}\n      8016.80c  ${5:4.456e-02}",
+            "annotation": "UO2 fuel material",
+            "kind": "snippet",
+            "details": "UO2 fuel material (atom densities)"
+        },
+        {
+            "trigger": "water",
+            "contents": "c  m${1:2}: Light water\nm${1:2}   1001.80c  6.669e-02\n      8016.80c  3.335e-02\nmt${1:2}  lwtr.20t",
+            "annotation": "light water material",
+            "kind": "snippet",
+            "details": "Light water with thermal scattering"
+        },
+        {
+            "trigger": "mcnp-pin-cell",
+            "contents": "PWR Fuel Pin Cell Model\nc ---- Cell Cards ----\n1  1  -10.4     -1      imp:n=1  \\$ UO2 Fuel\n2  2  -0.0001    1 -2   imp:n=1  \\$ Helium Gap\n3  3  -6.56      2 -3   imp:n=1  \\$ Zircaloy-4 Cladding\n4  4  -0.998     3 -4   imp:n=1  \\$ Water Moderator\n\nc ---- Surface Cards ----\n1  cz  0.4095   \\$ Fuel radius\n2  cz  0.4178   \\$ Gap outer radius\n3  cz  0.4750   \\$ Clad outer radius\n*4 cz  0.7108   \\$ Reflecting boundary\n\nc ---- Data Cards ----\nm1   92235.70c   0.04     \\$ 4% enriched UO2\n     92238.70c   0.96\n     8016.70c    2.0\nm2   2004.70c    1.0      \\$ Helium\nm3   40090.70c  -0.5145   \\$ Zircaloy-4 (wt)\n     40091.70c  -0.1122\n     40092.70c  -0.1715\n     40094.70c  -0.1738\n     40096.70c  -0.0280\nm4   1001.70c    2.0      \\$ Light water\n     8016.70c    1.0\nmt4  lwtr.10t\n\nkcode 5000 1.0 50 250\nksrc  0 0 0\n\nf4:n  1\ne4    1e-9 1e-8 1e-7 1e-6 1e-5 1e-4 1e-3 1e-2\n      0.1 1 2 3 4 5 6 7 8 9 10",
+            "annotation": "full pin-cell deck",
+            "kind": "snippet",
+            "details": "Complete PWR pin-cell input deck"
+        },
+        {
+            "trigger": "mcnp-pwr-assembly",
+            "contents": "c PWR 17x17 Fuel Assembly Model\nc ---- Universe 1: Fuel pin ----\n1    1  -10.4   -1      imp:n=1  u=1   \\$ UO2 fuel\n2    2  -0.0001  1 -2   imp:n=1  u=1   \\$ Helium gap\n3    3  -6.56    2 -3   imp:n=1  u=1   \\$ Zircaloy clad\n4    4  -0.998   3      imp:n=1  u=1   \\$ Water\n\nc ---- Universe 2: Guide tube ----\n11   4  -0.998  -5      imp:n=1  u=2\n12   4  -0.998   5      imp:n=1  u=2\n\nc ---- Universe 3: 17x17 assembly lattice ----\n21   0  -21 22 -23 24  lat=1  u=3  imp:n=1\n     fill=-8:8 -8:8 0:0\n     1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n     1 1 1 1 2 1 1 1 2 1 1 1 2 1 1 1 1\n     1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 1\n     1 1 2 1 1 1 1 2 1 2 1 1 1 1 2 1 1\n     1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1\n     1 1 1 1 1 2 1 1 1 1 1 1 1 2 1 1 1\n     1 1 1 1 1 1 1 1 2 1 2 1 1 1 1 1 1\n     1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1\n     1 2 1 1 1 1 2 1 2 1 2 1 1 1 1 2 1\n     1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n     1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 1\n     1 1 1 1 1 2 1 1 1 1 1 1 1 2 1 1 1\n     1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1\n     1 1 2 1 1 1 1 2 1 2 1 1 1 1 2 1 1\n     1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 2 1\n     1 1 1 1 2 1 1 1 2 1 1 1 2 1 1 1 1\n     1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n\n31   0          -31 32 -33 34          fill=3  imp:n=1\n32   4  -0.998  (31:-32:33:-34)\n                -35 36 -37 38          imp:n=1\n33   0           35:-36:37:-38         imp:n=0\n\nc ---- Surface Cards ----\n1    cz  0.4095\n2    cz  0.4178\n3    cz  0.4750\n5    cz  0.6020\n21   px   0.630\n22   px  -0.630\n23   py   0.630\n24   py  -0.630\n31   px   10.71\n32   px  -10.71\n33   py   10.71\n34   py  -10.71\n35   px   11.50\n36   px  -11.50\n37   py   11.50\n38   py  -11.50\n\nm1   92235.70c   0.04\n     92238.70c   0.96\n     8016.70c    2.0\nm2   2004.70c    1.0\nm3   40090.70c  -0.5145\n     40091.70c  -0.1122\n     40092.70c  -0.1715\n     40094.70c  -0.1738\n     40096.70c  -0.0280\nm4   1001.70c    2.0\n     8016.70c    1.0\nmt4  lwtr.10t\n\nkcode 10000 1.0 50 250\nksrc  0 0 0   2 2 0  -2 -2 0   2 -2 0  -2 2 0",
+            "annotation": "full 17x17 assembly deck",
+            "kind": "snippet",
+            "details": "Complete PWR 17x17 assembly deck with full lattice fill map"
+        },
+        {
+            "trigger": "mcnp-criticality-array",
+            "contents": "3x3 Fuel Pin Array Criticality Problem\nc Universe 1: fuel pin\n10  1  -10.4  -1        u=1  imp:n=1  \\$ UO2 fuel\n11  0          1 -2     u=1  imp:n=1  \\$ Gap (void)\n12  2  -6.56   2 -3    u=1  imp:n=1   \\$ Zircaloy clad\n13  3  -0.998  3        u=1  imp:n=1  \\$ Water\n\nc Universe 2: 3x3 array\n20  0  20 -21 -22 23  lat=1  u=2  imp:n=1\n     fill=-1:1 -1:1 0:0\n     1 1 1\n     1 1 1\n     1 1 1\n\n30   0          30 -31 -32 33  fill=2  imp:n=1\n31   0          -30:31:32:-33          imp:n=0\n\n1   cz  0.4095\n2   cz  0.4178\n3   cz  0.4750\n20  px  -0.630\n21  px   0.630\n22  py   0.630\n23  py  -0.630\n*30 px  -1.89\n*31 px   1.89\n*32 py   1.89\n*33 py  -1.89\n\nm1   92235.70c  0.05\n     92238.70c  0.95\n     8016.70c   2.0\nm2   40090.70c -0.55\n     40091.70c -0.11\n     40092.70c -0.17\n     40094.70c -0.15\n     40096.70c -0.02\nm3   1001.70c   2.0\n     8016.70c   1.0\nmt3  lwtr.10t\n\nkcode  5000 1.0 50 300\nksrc   0 0 0   0.6 0 0  -0.6 0 0   0 0.6 0   0 -0.6 0",
+            "annotation": "3x3 criticality array",
+            "kind": "snippet",
+            "details": "3x3 fuel-pin array criticality problem with reflecting boundary"
+        },
+        {
+            "trigger": "mcnp-shielding-slab",
+            "contents": "Point-source shielding slab\nc ---- Cell Cards ----\n1   1  -7.86   -1 2 -3   imp:n=1  \\$ Steel slab\n2   0          -2         imp:n=1  \\$ Source region (air)\n3   0           1:-2:3    imp:n=0  \\$ Outside\n\nc ---- Surface Cards ----\n1   px  ${1:30.0}        \\$ Slab outer face\n2   px  0.0\n3   px  -10.0\n\nc ---- Data Cards ----\nm1   26054.70c  -0.0585\n     26056.70c  -0.9176\n     26057.70c  -0.0212\n     26058.70c  -0.0028\n\nsdef pos=-5 0 0 erg=${2:1.0} par=n\n\nf2:n  1                  \\$ Surface current downstream\ne2    1e-9 1e-7 1e-5 1e-3 0.1 1 10\n\nnps  ${3:1e6}",
+            "annotation": "shielding slab deck",
+            "kind": "snippet",
+            "details": "Point-source neutron transmission through a steel slab"
+        },
+        { "trigger": "mode", "contents": "mode ${1:n}", "annotation": "particle mode", "kind": "snippet" },
+        { "trigger": "sdef", "contents": "sdef pos=${1:0 0 0} erg=${2:1.0} par=${3:n}", "annotation": "source definition", "kind": "snippet" },
+        { "trigger": "nps", "contents": "nps ${1:1e6}", "annotation": "history count", "kind": "snippet" },
+        { "trigger": "fmesh", "contents": "fmesh${1:4}:n geom=xyz origin=${2:-10 -10 -10}\n        imesh=${3:10} iints=${4:20}\n        jmesh=${5:10} jints=${6:20}\n        kmesh=${7:10} kints=${8:20}", "annotation": "mesh tally", "kind": "snippet" },
+        "kcode", "ksrc", "sdef", "prdmp", "print", "phys:n", "phys:p", "imp:n", "imp:p",
+        "fill", "lat", "trcl", "vol", "area", "ctme", "rand", "cut:n", "tmp",
+        "wwn", "wwp", "dxt", "fmesh", "rpp", "rcc", "rhp", "sph", "gq", "lwtr.20t", "lwtr.10t"
+    ]
+}

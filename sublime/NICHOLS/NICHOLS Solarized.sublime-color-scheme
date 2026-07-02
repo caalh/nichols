@@ -1,0 +1,57 @@
+{
+  "name": "NICHOLS Solarized",
+  "author": "BelvoirDynamics",
+  "globals": {
+    "background": "#002B36",
+    "foreground": "#93A1A1",
+    "caret": "#268BD2",
+    "line_highlight": "#93A1A110",
+    "selection": "#268BD240",
+    "selection_border": "#268BD2",
+    "misspelling": "#FF5555",
+    "gutter_foreground": "#93A1A160"
+  },
+  "rules": [
+    {
+      "name": "NICHOLS comment",
+      "scope": "comment, punctuation.definition.comment",
+      "foreground": "#657B83",
+      "font_style": "italic"
+    },
+    {
+      "name": "NICHOLS keyword",
+      "scope": "keyword, keyword.control, variable.language.openmc, storage.modifier, keyword.operator.logical.python",
+      "foreground": "#859900"
+    },
+    {
+      "name": "NICHOLS type",
+      "scope": "storage.type, storage.type.surface.mcnp, entity.name.type.serpent, entity.name.section.scone, support.class.openmc, support.type.scone, entity.name.class, entity.name.type",
+      "foreground": "#B58900"
+    },
+    {
+      "name": "NICHOLS entity",
+      "scope": "entity.name.material.mcnp, entity.name.material.serpent, support.type.openmc, entity.name.function, entity.name.section",
+      "foreground": "#268BD2"
+    },
+    {
+      "name": "NICHOLS func",
+      "scope": "support.function.tally.mcnp, support.function.openmc, support.function, variable.function",
+      "foreground": "#6C71C4"
+    },
+    {
+      "name": "NICHOLS number",
+      "scope": "constant.numeric",
+      "foreground": "#2AA198"
+    },
+    {
+      "name": "NICHOLS string",
+      "scope": "string, string.quoted",
+      "foreground": "#CB4B16"
+    },
+    {
+      "name": "NICHOLS special",
+      "scope": "constant.other.zaid.mcnp, constant.other.zaid.serpent, constant.other.zaid.scone, constant.language, constant.other",
+      "foreground": "#D33682"
+    }
+  ]
+}

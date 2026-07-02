@@ -1,0 +1,56 @@
+{
+    "scope": "source.scone",
+    "completions": [
+        {
+            "trigger": "scpin",
+            "contents": "${1:fuelPin} { id ${2:100}; type pinUniverse;\n              radii (${3:0.392 0.400 0.457} 0.0);\n              fills (${4:UO2 Helium Zircaloy Water}); }",
+            "annotation": "pin universe",
+            "kind": "snippet",
+            "details": "SCONE pin universe"
+        },
+        {
+            "trigger": "scmat",
+            "contents": "${1:UO2} {\n  temp ${2:600};\n  composition {\n    ${3:92235.06}  ${4:7.2175E-04};\n    ${5:92238.06}  ${6:2.2253E-02};\n     ${7:8016.06}  ${8:4.5853E-02}; }\n}",
+            "annotation": "material",
+            "kind": "snippet",
+            "details": "SCONE material definition"
+        },
+        {
+            "trigger": "scgeo",
+            "contents": "geometry {\n  type geometryStd;\n  boundary (${1:0 0 0 0 0 0});\n  graph {type shrunk;}\n\n  surfaces {\n    ${2:boundary} { id ${3:1}; type ${4:zSquareCylinder};\n                   origin (0.0 0.0 0.0); halfwidth (${5:0.63 0.63} 0.0); }\n  }\n\n  cells {\n    inner { id 1; surfaces (-${3:1}); filltype uni; universe ${6:100}; }\n    outer { id 2; surfaces (${3:1}); filltype outside; }\n  }\n\n  universes {\n    root { id 1; type rootUniverse; border ${3:1}; fill u<${6:100}>; }\n    $0\n  }\n}",
+            "annotation": "geometry block",
+            "kind": "snippet",
+            "details": "SCONE geometry block"
+        },
+        {
+            "trigger": "scone-tutorial-fuel-pin",
+            "contents": "type eigenPhysicsPackage;\n\npop      ${1:20000};\nactive   ${2:100};\ninactive ${3:50};\nXSdata   ce;\ndataType ce;\n\ncollisionOperator { neutronCE { type neutronCEstd; } }\n\ntransportOperator { type transportOperatorST; }\n\ninactiveTally {}\nactiveTally {\n  flux { type collisionClerk;\n         response (flux);\n         flux { type fluxResponse; } }\n}\n\ngeometry {\n  type geometryStd;\n  boundary (1 1 1 1 1 1);\n  graph {type shrunk;}\n\n  surfaces {\n    bound { id 1; type zSquareCylinder;\n            origin (0.0 0.0 0.0); halfwidth (0.63 0.63 0.0); }\n  }\n  cells {\n    inner { id 1; surfaces (-1); filltype uni; universe 100; }\n    outer { id 2; surfaces ( 1); filltype outside; }\n  }\n  universes {\n    root { id 1; type rootUniverse; border 1; fill u<100>; }\n    pin  { id 100; type pinUniverse;\n           radii (0.392 0.400 0.457 0.0);\n           fills (UO2 Helium Zircaloy Water); }\n  }\n}\n\nnuclearData {\n  handles { ce { type aceNeutronDatabase; ures 0; aceLibrary testLib; } }\n  materials {\n    UO2 { temp 600; composition {\n      92235.06  7.2175E-04;\n      92238.06  2.2253E-02;\n       8016.06  4.5853E-02; } }\n    Helium { temp 600; composition { 2004.06 2.6E-04; } }\n    Zircaloy { temp 600; composition {\n      40090.06  2.18E-02;\n      40091.06  4.76E-03;\n      40092.06  7.28E-03;\n      40094.06  7.38E-03;\n      40096.06  1.19E-03; } }\n    Water { temp 600; moder { 1001.06 h-h2o.42t; }\n             composition {\n               1001.06 6.7E-02;\n               8016.06 3.35E-02; } }\n  }\n}",
+            "annotation": "full fuel-pin deck",
+            "kind": "snippet",
+            "details": "SCONE fuel-pin eigenvalue deck (testLib ACE)"
+        },
+        {
+            "trigger": "scone-tutorial-5x5-assembly",
+            "contents": "type eigenPhysicsPackage;\n\npop      ${1:30000};\nactive   ${2:150};\ninactive ${3:60};\nXSdata   ce;\ndataType ce;\n\ncollisionOperator { neutronCE { type neutronCEstd; } }\ntransportOperator { type transportOperatorST; }\n\ngeometry {\n  type geometryStd;\n  boundary (1 1 1 1 1 1);\n  graph {type shrunk;}\n\n  surfaces {\n    bound { id 1; type box; origin (0.0 0.0 0.0); halfwidth (3.15 3.15 0.0); }\n  }\n  cells {\n    inner { id 1; surfaces (-1); filltype uni; universe 200; }\n    outer { id 2; surfaces ( 1); filltype outside; }\n  }\n  universes {\n    root { id 1; type rootUniverse; border 1; fill u<200>; }\n    pin  { id 100; type pinUniverse;\n           radii (0.392 0.400 0.457 0.0);\n           fills (UO2 Helium Zircaloy Water); }\n    lat  { id 200; type latUniverse;\n           shape (5 5 1); pitch (1.26 1.26 1.26); origin (0.0 0.0 0.0);\n           padMat Water;\n           map (\n             100 100 100 100 100\n             100 100 100 100 100\n             100 100 100 100 100\n             100 100 100 100 100\n             100 100 100 100 100); }\n  }\n}",
+            "annotation": "5x5 assembly geometry",
+            "kind": "snippet",
+            "details": "SCONE 5x5 assembly lattice universe (geometry block only)"
+        },
+        {
+            "trigger": "scone-tutorial-shielding-slab",
+            "contents": "type fixedSourcePhysicsPackage;\n\npop      ${1:20000};\nactive   ${2:1};\ninactive ${3:0};\nXSdata   ce;\ndataType ce;\n\ncollisionOperator { neutronCE { type neutronCEstd; } }\ntransportOperator { type transportOperatorST; }\n\nsource {\n  type pointSource;\n  r (-5.0 0.0 0.0);\n  particle neutron;\n  E ${4:1.0};\n}\n\ngeometry {\n  type geometryStd;\n  boundary (0 0 0 0 0 0);\n  graph {type shrunk;}\n  surfaces {\n    left  { id 1; type xPlane; x0 -10.0; }\n    right { id 2; type xPlane; x0  30.0; }\n    front { id 3; type xPlane; x0   0.0; }\n  }\n  cells {\n    air  { id 1; surfaces ( 1 -3); filltype mat; material Air; }\n    slab { id 2; surfaces ( 3 -2); filltype mat; material Steel; }\n  }\n  universes { root { id 1; type rootUniverse; border 2; fill outside; } }\n}",
+            "annotation": "shielding slab deck",
+            "kind": "snippet",
+            "details": "SCONE point-source shielding slab (fixed-source)"
+        },
+        "eigenPhysicsPackage", "fixedSourcePhysicsPackage", "geometryStd", "rootUniverse",
+        "pinUniverse", "latUniverse", "cellUniverse", "zSquareCylinder", "zCylinder",
+        "xPlane", "yPlane", "zPlane", "sphere", "box",
+        "neutronCEstd", "transportOperatorST", "transportOperatorDT",
+        "aceNeutronDatabase", "collisionOperator", "transportOperator",
+        "collisionClerk", "trackClerk", "fluxResponse", "keffAnalogClerk",
+        "nuclearData", "materials", "composition", "filltype", "universe",
+        "boundary", "halfwidth", "origin", "radii", "fills", "padMat",
+        "pop", "active", "inactive", "XSdata", "dataType", "aceLibrary", "pointSource"
+    ]
+}

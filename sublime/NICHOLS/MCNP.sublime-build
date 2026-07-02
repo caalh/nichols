@@ -1,0 +1,14 @@
+{
+    // Runs the active deck with MCNP. Edit "mcnp6" to your executable
+    // (e.g. full path, or "mcnp620") — Preferences > Browse Packages > NICHOLS.
+    "selector": "source.mcnp",
+    "working_dir": "$file_path",
+    "shell_cmd": "mcnp6 i=\"$file_name\"",
+    "variants":
+    [
+        {
+            "name": "MCNP (tasks 4)",
+            "shell_cmd": "mcnp6 i=\"$file_name\" tasks 4"
+        }
+    ]
+}

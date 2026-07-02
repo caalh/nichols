@@ -1,0 +1,72 @@
+%YAML 1.2
+---
+# NICHOLS — MCNP syntax for Sublime Text (ported from OWEN's TextMate grammar).
+# Scope names intentionally mirror OWEN's grammars so the NICHOLS color
+# schemes (and any OWEN-palette-derived scheme) color both editors identically.
+name: MCNP
+scope: source.mcnp
+version: 2
+file_extensions:
+  - i
+  - mcnp
+  - inp
+
+contexts:
+  main:
+    - include: comments
+    - include: materials
+    - include: tallies
+    - include: keywords
+    - include: surfaces
+    - include: zaids
+    - include: numbers
+    - include: continuation
+
+  comments:
+    # Full-line comment: 'c' (or 'C') in columns 1-5 followed by blank or EOL.
+    - match: '^\s{0,4}[cC](?:\s.*)?$'
+      scope: comment.line.mcnp
+    # Inline comment: everything after '$'.
+    - match: '(\$).*$'
+      scope: comment.line.mcnp
+      captures:
+        1: punctuation.definition.comment.mcnp
+
+  materials:
+    # Material and thermal-scattering cards: m1, mt2, ...
+    - match: '^\s{0,4}(m[t]?\d+)\b'
+      captures:
+        1: entity.name.material.mcnp
+
+  tallies:
+    # Tally & data-distribution cards: f4, fm4, fc4, e0, de/df, sd, tf, si/sp/sb/ds
+    - match: '^\s{0,4}((?:f[mcst]?|e|de|df|sd|tf|si|sp|sb|ds)\d+)\b'
+      captures:
+        1: support.function.tally.mcnp
+
+  keywords:
+    - match: '\b(mode|kcode|ksrc|sdef|nps|prdmp|print|phys|imp|fill|lat|u|trcl|like|but|vol|area|tr|ctme|rand|cut|tmp|wwn|wwp|dxt|fmesh)\b'
+      scope: keyword.control.mcnp
+
+  surfaces:
+    - match: '\b(c/x|c/y|c/z|k/x|k/y|k/z|cz|cx|cy|pz|px|py|sz|so|sx|sy|s|rpp|rcc|rhp|hex|box|sph|sq|gq|tz|tx|ty|kz|kx|ky|p)\b'
+      scope: storage.type.surface.mcnp
+
+  zaids:
+    # ZAID with library suffix, e.g. 92235.80c
+    - match: '\b\d{4,6}\.\d{2,3}[cCpPdDyYtThH]\b'
+      scope: constant.other.zaid.mcnp
+    # S(alpha,beta) thermal-scattering identifiers, e.g. lwtr.20t
+    - match: '\b[a-z][\w/-]*\.\d{2,3}t\b'
+      scope: constant.other.zaid.mcnp
+
+  numbers:
+    # Repeat/interpolate shorthand: 5r, 4i, 2j, 3m, ilog
+    - match: '\b\d+(?:r|i|j|m|ilog)\b'
+      scope: constant.numeric.mcnp
+    - match: '(?<![\w.])-?\d+\.?\d*([eE][+-]?\d+)?\b'
+      scope: constant.numeric.mcnp
+
+  continuation:
+    - match: '&\s*$'
+      scope: punctuation.separator.continuation.mcnp

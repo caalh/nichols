@@ -1,0 +1,15 @@
+{
+    // Runs the active OpenMC Python script. Requires openmc installed in the
+    // environment "python" resolves to (conda activate first, or edit the cmd).
+    "selector": "source.python",
+    "working_dir": "$file_path",
+    "shell_cmd": "python \"$file\"",
+    "env": { "PYTHONIOENCODING": "utf-8" },
+    "variants":
+    [
+        {
+            "name": "OpenMC (python3)",
+            "shell_cmd": "python3 \"$file\""
+        }
+    ]
+}

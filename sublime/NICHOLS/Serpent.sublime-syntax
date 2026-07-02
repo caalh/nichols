@@ -1,0 +1,67 @@
+%YAML 1.2
+---
+# NICHOLS — Serpent syntax for Sublime Text (ported from OWEN's TextMate grammar).
+name: Serpent
+scope: source.serpent
+version: 2
+file_extensions:
+  - serp
+  - sss
+
+contexts:
+  main:
+    - include: comments
+    - include: definitions
+    - include: keywords
+    - include: strings
+    - include: zaids
+    - include: numbers
+
+  comments:
+    - match: '%.*$'
+      scope: comment.line.serpent
+    - match: '/\*'
+      scope: punctuation.definition.comment.begin.serpent
+      push:
+        - meta_scope: comment.block.serpent
+        - match: '\*/'
+          scope: punctuation.definition.comment.end.serpent
+          pop: true
+
+  definitions:
+    # Name following a definition keyword: mat fuel, surf s1, cell c1, pin P1, therm lwtr
+    - match: '^\s*(mat|therm)\s+(\S+)'
+      captures:
+        1: keyword.control.serpent
+        2: entity.name.material.serpent
+    - match: '^\s*(surf|cell|pin|lat|det|ene|mesh|src)\s+(\S+)'
+      captures:
+        1: keyword.control.serpent
+        2: entity.name.type.serpent
+
+  keywords:
+    - match: '\b(set|surf|cell|lat|pin|dep|det|ene|mesh|plot|include|therm|mat|trans|src|branch|coef|fum|dtrans|umsh|solid|nest|particle|ftrans|strans|utrans|casematrix|sample|wwin|wwgen)\b'
+      scope: keyword.control.serpent
+    # Common surface types after 'surf <name>' — colored globally, they rarely collide
+    - match: '\b(cyl|cylx|cyly|cylz|sqc|cube|cuboid|sph|px|py|pz|plane|hexxc|hexyc|hexxprism|hexyprism|cross|rect|torx|tory|torz|cone|inf)\b'
+      scope: storage.type.surface.serpent
+
+  strings:
+    - match: '"'
+      scope: punctuation.definition.string.begin.serpent
+      push:
+        - meta_scope: string.quoted.serpent
+        - match: '"'
+          scope: punctuation.definition.string.end.serpent
+          pop: true
+
+  zaids:
+    - match: '\b\d{4,6}\.\d{2,3}[cC]\b'
+      scope: constant.other.zaid.serpent
+    # Thermal scattering library ids, e.g. lwe7.12t
+    - match: '\b[a-z][\w-]*\.\d{2}t\b'
+      scope: constant.other.zaid.serpent
+
+  numbers:
+    - match: '(?<![\w.])-?\d+\.?\d*([eE][+-]?\d+)?\b'
+      scope: constant.numeric.serpent

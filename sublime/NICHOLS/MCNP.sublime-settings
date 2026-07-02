@@ -1,0 +1,10 @@
+{
+    // MCNP fixed-format decks: card content must fit in the first 80 columns
+    // and leading whitespace of 5+ columns means continuation. The ruler and
+    // hard tabs-off keep decks portable to MCNP's reader.
+    "rulers": [80],
+    "translate_tabs_to_spaces": true,
+    "tab_size": 2,
+    "detect_indentation": false,
+    "trim_trailing_white_space_on_save": "all"
+}

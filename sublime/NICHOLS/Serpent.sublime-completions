@@ -1,0 +1,67 @@
+{
+    "scope": "source.serpent",
+    "completions": [
+        {
+            "trigger": "smat",
+            "contents": "mat ${1:fuel} ${2:-10.5} ${3:burn 1}\n${4:92235.09c}  ${5:4.50e-02}\n${6:92238.09c}  ${7:9.55e-01}",
+            "annotation": "material",
+            "kind": "snippet",
+            "details": "Serpent material definition"
+        },
+        {
+            "trigger": "spin",
+            "contents": "pin ${1:P1}\n${2:fuel}  ${3:0.41}\n${4:clad}  ${5:0.47}\n${6:water}",
+            "annotation": "pin",
+            "kind": "snippet",
+            "details": "Serpent pin definition"
+        },
+        {
+            "trigger": "slat",
+            "contents": "lat ${1:100} 1  0.0 0.0  ${2:17} ${2:17}  ${3:1.26}\n${4:fill map}",
+            "annotation": "square lattice",
+            "kind": "snippet",
+            "details": "Serpent square lattice"
+        },
+        {
+            "trigger": "sset",
+            "contents": "set bc ${1:2}\nset pop ${2:50000} ${3:200} ${4:50}\nset power ${5:1.0e6}\nset acelib \"${6:sss_endfb80.xsdata}\"",
+            "annotation": "settings",
+            "kind": "snippet",
+            "details": "Serpent simulation settings"
+        },
+        {
+            "trigger": "ssurf",
+            "contents": "surf ${1:s1} ${2:cylz} ${3:0.0 0.0 0.41}",
+            "annotation": "surface",
+            "kind": "snippet",
+            "details": "Serpent surface definition"
+        },
+        {
+            "trigger": "scell",
+            "contents": "cell ${1:c1} ${2:0} ${3:fuel} ${4:-s1}",
+            "annotation": "cell",
+            "kind": "snippet",
+            "details": "Serpent cell definition"
+        },
+        {
+            "trigger": "sdet",
+            "contents": "det ${1:flux} de ${2:grid} dc ${3:cell}",
+            "annotation": "detector",
+            "kind": "snippet",
+            "details": "Serpent detector"
+        },
+        {
+            "trigger": "stherm",
+            "contents": "therm ${1:lwtr} ${2:lwe7.12t}",
+            "annotation": "thermal scattering",
+            "kind": "snippet",
+            "details": "Thermal scattering library (water only)"
+        },
+        "set pop", "set bc", "set power", "set acelib", "set declib", "set nfylib",
+        "set gcu", "set sym", "set ures", "set opti", "set seed",
+        "surf", "cell", "mat", "therm", "pin", "lat", "det", "ene", "mesh", "plot",
+        "include", "trans", "src", "branch", "coef", "dep", "burn",
+        "cylz", "cylx", "cyly", "sqc", "cube", "cuboid", "sph", "hexxc", "hexyc",
+        "px", "py", "pz", "torx", "tory", "torz", "cone", "inf"
+    ]
+}
