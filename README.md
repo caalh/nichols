@@ -4,16 +4,16 @@
 editor **S**uites — Sublime Text and Notepad++ support for the four nuclear
 Monte Carlo codes: **MCNP, OpenMC, Serpent 2, SCONE**.
 
-A [BelvoirDynamics](https://reactormc.com/belvoirdynamics) product (the division's
+A [BelvoirDynamics](https://reactormc.net/belvoirdynamics) product (the division's
 naming honors Manhattan Project engineers — GROVES, OWEN, and now NICHOLS after
 K. D. Nichols, District Engineer of the Manhattan Engineer District). NICHOLS
 ports the syntax scopes, snippets, and 4-palette color concept of our
-[OWEN](https://reactormc.com/owen) VS Code extension to the two most common
+[OWEN](https://reactormc.net/owen) VS Code extension to the two most common
 lightweight editors in the nuclear engineering community.
 
 ## Downloads
 
-Grab the zip for your editor from the
+Current release: **v1.0.0**. Grab the zip for your editor from the
 [latest release](https://github.com/caalh/nichols/releases/latest):
 
 - `nichols-sublime-vX.Y.Z.zip` — Sublime Text 4 package

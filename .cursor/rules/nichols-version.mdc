@@ -1,0 +1,12 @@
+---
+description: NICHOLS versioning — patch-by-1, README/manifests/assets move together
+alwaysApply: true
+---
+
+# NICHOLS versioning
+
+Patch-by-1 versioning, same discipline as OWEN (`1.0.0` → `1.0.1`; never skip
+numbers). When the version changes, update the README, the package manifests,
+and the GitHub release assets (`nichols-sublime-v<ver>.zip`,
+`nichols-notepadpp-v<ver>.zip`) together in the same session. Never advertise a
+version that has no corresponding release asset.
