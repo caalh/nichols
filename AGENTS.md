@@ -2,7 +2,7 @@
 
 ## What this is
 
-Sublime Text + Notepad++ support for MCNP, OpenMC, Serpent, SCONE. Static
+Sublime Text + Notepad++ + TextPad support for MCNP, OpenMC, Serpent, SCONE. Static
 config files only — no compiled code, no runtime. Content is **ported from
 OWEN** (`../owen/syntaxes/`, `../owen/snippets/`, `../owen/src/highlight/palettes.ts`);
 when OWEN's grammars or snippets change materially, re-port here.
@@ -15,6 +15,9 @@ when OWEN's grammars or snippets change materially, re-port here.
 - Generated files — never hand-edit:
   - `sublime/NICHOLS/NICHOLS *.sublime-color-scheme` ← `scripts/generate-color-schemes.js`
   - `notepadpp/autoCompletion/*.xml` ← `scripts/generate-npp-autocompletion.js`
+  - `textpad/*.syn`, `textpad/*.tcl` ← `scripts/generate-textpad.js` (keywords from
+    the UDLs + `scripts/keyword-data.js`; clips from the `.sublime-completions` snippets)
+  - Keyword lists shared by both generators live in `scripts/keyword-data.js`.
   - Palette hexes in `generate-color-schemes.js` are copied from OWEN's
     `palettes.ts` (Classic/Solarized/HighContrast/Pastel).
 - `samples/sample_assembly_*.{i,py,sss}` are copies from `owen/prebuilt-models/`
@@ -30,8 +33,9 @@ when OWEN's grammars or snippets change materially, re-port here.
 npm install && npm run generate && npm run validate && npm run package
 ```
 
-`npm run package` writes `dist/nichols-sublime-vX.Y.Z.zip` and
-`dist/nichols-notepadpp-vX.Y.Z.zip` (version from `package.json`). `dist/` is
+`npm run package` writes `dist/nichols-sublime-vX.Y.Z.zip`,
+`dist/nichols-notepadpp-vX.Y.Z.zip`, and `dist/nichols-textpad-vX.Y.Z.zip`
+(version from `package.json`). `dist/` is
 gitignored in the monorepo; assets are uploaded to GitHub releases at
 `caalh/nichols`.
 
@@ -55,3 +59,7 @@ gitignored in the monorepo; assets are uploaded to GitHub releases at
   (prefix `c` comment opener); ZAIDs colored via number-suffix trick.
   UDL has one style set — no palette switching (users can duplicate the UDL
   XML and recolor).
+- TextPad `.syn`: word lists only — no regex (no ZAID/`m1`/`f4` coloring), no
+  context, one fixed comment column (`SingleCommentCol`), so MCNP `c` comments
+  are recognized in column 1 only. Clips have no tab-stop fields. Format
+  sources and open questions are in `textpad/README.md`.

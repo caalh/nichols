@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the two distributable zips into dist/ using PowerShell Compress-Archive
+// Builds the three distributable zips into dist/ using PowerShell Compress-Archive
 // (no extra npm deps). Run from nichols/:  npm run package
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -42,5 +42,17 @@ fs.copyFileSync(path.join(root, 'notepadpp', 'README.md'), path.join(nppStage, '
 copyDir(path.join(root, 'samples'), path.join(nppStage, 'samples'));
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(nppStage, 'LICENSE'));
 zip(nppStage, `nichols-notepadpp-v${version}.zip`);
+
+// --- TextPad zip: .syn + .tcl files + README + samples ---
+const tpStage = path.join(stage, 'textpad');
+fs.mkdirSync(tpStage, { recursive: true });
+for (const f of fs.readdirSync(path.join(root, 'textpad'))) {
+  if (/\.(syn|tcl)$/.test(f)) fs.copyFileSync(path.join(root, 'textpad', f), path.join(tpStage, f));
+}
+fs.copyFileSync(path.join(root, 'textpad', 'README.md'), path.join(tpStage, 'README.md'));
+fs.copyFileSync(path.join(root, 'textpad', 'install-textpad.ps1'), path.join(tpStage, 'install-textpad.ps1'));
+copyDir(path.join(root, 'samples'), path.join(tpStage, 'samples'));
+fs.copyFileSync(path.join(root, 'LICENSE'), path.join(tpStage, 'LICENSE'));
+zip(tpStage, `nichols-textpad-v${version}.zip`);
 
 fs.rmSync(stage, { recursive: true, force: true });

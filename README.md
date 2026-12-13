@@ -1,7 +1,7 @@
 # NICHOLS
 
 **N**uclear **I**nput **C**ards: **H**ighlighting for **O**ther **L**ightweight
-editor **S**uites — Sublime Text and Notepad++ support for the four nuclear
+editor **S**uites — Sublime Text, Notepad++, and TextPad support for the four nuclear
 Monte Carlo codes: **MCNP, OpenMC, Serpent 2, SCONE**.
 
 A [BelvoirDynamics](https://reactormc.net/belvoirdynamics) product (the division's
@@ -13,14 +13,15 @@ lightweight editors in the nuclear engineering community.
 
 ## Downloads
 
-Current release: **v1.0.0**. Grab the zip for your editor from the
+Current release: **v1.0.1**. Grab the zip for your editor from the
 [latest release](https://github.com/caalh/nichols/releases/latest):
 
 - `nichols-sublime-vX.Y.Z.zip` — Sublime Text 4 package
 - `nichols-notepadpp-vX.Y.Z.zip` — Notepad++ UDLs + auto-completion
+- `nichols-textpad-vX.Y.Z.zip` — TextPad syntax files, clip libraries, and an install script
 
 Install instructions are in the README inside each zip
-([Sublime](sublime/README.md) · [Notepad++](notepadpp/README.md)).
+([Sublime](sublime/README.md) · [Notepad++](notepadpp/README.md) · [TextPad](textpad/README.md)).
 
 ## Feature matrix vs OWEN
 
@@ -53,6 +54,7 @@ nichols/
 │   ├── autoCompletion/     MCNP.xml, Serpent.xml, SCONE.xml, python_openmc_addon.xml
 │   ├── pythonscript/       mcnp_line_length_check.py (optional)
 │   └── README.md
+├── textpad/                mcnp/openmc/serpent/scone .syn + .tcl clip libraries (generated)
 ├── samples/                small decks for eyeballing highlight coverage
 └── scripts/                generators + validation + zip packaging
 ```
@@ -62,13 +64,14 @@ nichols/
 ```bash
 cd nichols
 npm install          # js-yaml for validation
-npm run generate     # regenerate color schemes + Npp autoCompletion XMLs
-npm run validate     # YAML/JSON/XML well-formedness + regex compile checks
-npm run package      # build dist/nichols-sublime.zip and dist/nichols-notepadpp.zip
+npm run generate     # regenerate color schemes, Npp autoCompletion XMLs, TextPad files
+npm run validate     # YAML/JSON/XML well-formedness, regex compiles, TextPad .syn/.tcl checks
+npm run package      # build the sublime, notepadpp, and textpad zips in dist/
 ```
 
-The color schemes and autoCompletion XMLs are **generated** — edit
-`scripts/generate-*.js`, not the outputs. The `.sublime-syntax` scope names
+The color schemes, autoCompletion XMLs, and TextPad files are **generated** — edit
+`scripts/generate-*.js` (shared keyword lists: `scripts/keyword-data.js`),
+not the outputs. The `.sublime-syntax` scope names
 deliberately mirror OWEN's TextMate grammars (`keyword.control.mcnp`,
 `constant.other.zaid.serpent`, …) so palettes translate 1:1.
 

@@ -2,8 +2,8 @@
 
 Nuclear Monte Carlo input-deck support — **MCNP, Serpent 2, SCONE** UDLs plus an
 **OpenMC** Python auto-completion add-on — for Notepad++ 8.x. A
-[BelvoirDynamics](https://reactormc.com/belvoirdynamics) product, sibling of the
-[OWEN](https://reactormc.com/owen) VS Code extension.
+[BelvoirDynamics](https://reactormc.net/belvoirdynamics) product, sibling of the
+[OWEN](https://reactormc.net/owen) VS Code extension.
 
 ## What you get
 
@@ -17,11 +17,17 @@ Nuclear Monte Carlo input-deck support — **MCNP, Serpent 2, SCONE** UDLs plus 
 
 ## Install — highlighting (UDL)
 
+Unzip `nichols-notepadpp-vX.Y.Z.zip` first.
+
 1. `Language > User Defined Language > Define your language...`
 2. Click **Import...** and pick `udl/MCNP_udl.xml` (repeat for `Serpent_udl.xml`,
    `SCONE_udl.xml`).
 3. Restart Notepad++. Files with the registered extensions pick up the language
    automatically; anything else can be set via the `Language` menu (bottom section).
+
+To update, open `Define your language...`, pick the language in the dropdown,
+click **Remove**, and import the new XML. Removing first avoids a duplicate
+language with the same name.
 
 OpenMC scripts are plain Python — Notepad++ highlights them out of the box.
 
@@ -29,8 +35,9 @@ OpenMC scripts are plain Python — Notepad++ highlights them out of the box.
 
 1. Copy `autoCompletion/MCNP.xml`, `Serpent.xml`, `SCONE.xml` into the
    `autoCompletion\` folder inside your Notepad++ **install** directory
-   (typically `C:\Program Files\Notepad++\autoCompletion\`). The file name must
-   match the UDL name, which these do.
+   (typically `C:\Program Files\Notepad++\autoCompletion\`). That folder is
+   under Program Files, so Windows asks for administrator rights when you paste.
+   The file name must match the UDL name, which these do.
 2. Enable `Settings > Preferences > Auto-Completion > Enable auto-completion on each input`.
 3. For OpenMC: Notepad++ loads exactly one `python.xml`. Either
    - back up the stock `python.xml` and append the `<KeyWord ...>` entries from

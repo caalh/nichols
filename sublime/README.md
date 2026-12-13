@@ -1,15 +1,15 @@
 # NICHOLS for Sublime Text
 
 Nuclear Monte Carlo input-deck support — **MCNP, OpenMC, Serpent 2, SCONE** — for
-Sublime Text 4. A [BelvoirDynamics](https://reactormc.com/belvoirdynamics) product,
-sibling of the [OWEN](https://reactormc.com/owen) VS Code extension.
+Sublime Text 4. A [BelvoirDynamics](https://reactormc.net/belvoirdynamics) product,
+sibling of the [OWEN](https://reactormc.net/owen) VS Code extension.
 
 ## What you get
 
 | Feature | MCNP | OpenMC (Python) | Serpent | SCONE |
 |---|---|---|---|---|
 | Syntax highlighting | `.i` `.mcnp` `.inp` | opt-in `Python (OpenMC)` syntax | `.serp` `.sss` | `.scone` |
-| Completions & snippets | 13 snippets + cards | 7 snippets + 35 API completions | 8 snippets + keywords | 6 snippets + keywords |
+| Completions & snippets | 16 snippets + cards | 7 snippets + 36 API completions | 8 snippets + keywords | 6 snippets + keywords |
 | Toggle-comment (`Ctrl+/`) | `c ` | Python `#` (built-in) | `%`, `/* */` | `//` |
 | Build system (`Ctrl+B`) | `mcnp6` | `python` | `sss2` | `scone.out` |
 | Color schemes | 4 (Classic, Solarized, High Contrast, Pastel — ported from OWEN's palettes) | same | same | same |
@@ -17,9 +17,18 @@ sibling of the [OWEN](https://reactormc.com/owen) VS Code extension.
 
 ## Install (manual — 30 seconds)
 
-1. In Sublime Text: `Preferences > Browse Packages...` — a folder opens.
-2. Copy the whole `NICHOLS/` folder from this zip into that `Packages/` folder.
-3. Restart is not required. Open a `.i` / `.serp` / `.scone` file — highlighting is live.
+1. Unzip `nichols-sublime-vX.Y.Z.zip`.
+2. In Sublime Text: `Preferences > Browse Packages...` — a folder opens.
+3. Copy the whole `NICHOLS/` folder from the zip into that `Packages/` folder
+   (so you end up with `Packages/NICHOLS/MCNP.sublime-syntax`, not
+   `Packages/NICHOLS/NICHOLS/...`).
+4. No restart needed. Open a `.i` / `.inp` / `.sss` / `.serp` / `.scone` file;
+   highlighting is live. If a file opens as plain text, pick the syntax once from
+   the status-bar language menu, or `View > Syntax > Open all with current
+   extension as... > MCNP`.
+
+To update, delete `Packages/NICHOLS/` and copy the new one in. To uninstall,
+delete it.
 
 To use a NICHOLS color scheme: `Preferences > Select Color Scheme... > NICHOLS Classic`
 (or Solarized / High Contrast / Pastel).
