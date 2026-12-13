@@ -1,0 +1,13 @@
+---
+description: Repo map — NICHOLS is edited in the monorepo and mirrored to caalh/nichols
+alwaysApply: true
+---
+
+# Where this repo sits
+
+NICHOLS is developed in the BelvoirDynamics monorepo's `nichols/` folder and published as caalh/nichols, an exact robocopy `/MIR` mirror (`scripts/mirror-to-public.md`). Edit in the monorepo, never in the public clone: the next mirror overwrites anything changed there.
+- A version bump → every place in `nichols-version.mdc`, including the reactormc.net `/nichols` page, and a GitHub release with all three zips.
+
+Before calling a change done, run the drift check (the maintainers run it from their checkout of the site repo); it must pass with `--strict` before a release.
+
+After editing any `.cursor/rules/*.mdc` here, run `node scripts/sync-claude-rules.mjs` so Claude Code sees the change (Cursor reads the `.mdc` directly; Claude Code reads the copy in `.claude/rules/`).

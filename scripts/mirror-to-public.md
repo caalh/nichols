@@ -5,7 +5,7 @@ history with the monorepo, same as `caalh/owen`). To publish an update:
 
 ```pwsh
 # from the monorepo root
-$pub = Join-Path $env:USERPROFILE "GitHub\nichols-public"   # local clone of caalh/nichols
+$pub = Join-Path $env:USERPROFILE "GitHub\nichols"          # local clone of caalh/nichols (renamed from nichols-public 2026-12-13)
 git -C $pub pull
 robocopy nichols $pub /MIR /XD node_modules dist .git /XF .gitignore
 git -C $pub add -A

@@ -4,6 +4,8 @@
   "private": true,
   "description": "NICHOLS — nuclear Monte Carlo input-deck support (MCNP, OpenMC, Serpent, SCONE) for Sublime Text, Notepad++, and TextPad. A BelvoirDynamics product.",
   "scripts": {
+    "sync:claude-rules": "node scripts/sync-claude-rules.mjs",
+    "verify:claude-rules": "node scripts/sync-claude-rules.mjs --check",
     "generate": "node scripts/generate-color-schemes.js && node scripts/generate-npp-autocompletion.js && node scripts/generate-textpad.js",
     "validate": "node scripts/validate.js",
     "package": "node scripts/package-zips.js"
